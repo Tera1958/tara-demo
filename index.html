@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Beta 视频库</title>
+
+  <!-- 百度统计: 替换 YOUR_BAIDU_ID 为你的站点 ID -->
+  <script>
+    var _hmt = _hmt || [];
+    (function() {
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?YOUR_BAIDU_ID";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+  </script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f5f5;
+      color: #222;
+      padding-top: 56px;
+    }
+
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      background: #fff;
+      padding: 14px 16px 0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .header-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      padding: 6px 14px;
+      border: 1px solid #d0d0d0;
+      border-radius: 16px;
+      background: #fff;
+      font-size: 13px;
+      color: #555;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .filter-btn.active {
+      border-color: #222;
+      background: #222;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    /* 颜色下拉 */
+    .color-dropdown {
+      display: none;
+      gap: 8px;
+      padding: 8px 0 10px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .color-dropdown.show {
+      display: flex;
+    }
+
+    .color-dropdown::-webkit-scrollbar {
+      display: none;
+    }
+
+    .color-btn {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border: 1px solid #e0e0e0;
+      border-radius: 14px;
+      background: #fff;
+      font-size: 12px;
+      color: #666;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .color-btn.active {
+      border-color: #555;
+      color: #222;
+      font-weight: 500;
+    }
+
+    .color-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .waterfall {
+      column-count: 2;
+      column-gap: 10px;
+      padding: 12px;
+    }
+
+    .card {
+      break-inside: avoid;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      cursor: pointer;
+    }
+
+    .card img {
+      width: 100%;
+      display: block;
+      background: #eee;
+      min-height: 120px;
+    }
+
+    .card-info {
+      padding: 8px 10px 10px;
+    }
+
+    .card-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-level {
+      font-size: 11px;
+      font-weight: 500;
+      background: #f0f0f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .card-color {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      color: #666;
+    }
+
+    .card-color-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .card-time {
+      font-size: 11px;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #999;
+      font-size: 14px;
+      column-span: all;
+    }
+
+    /* 底部弹窗 */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 500;
+    }
+
+    .overlay.show {
+      display: block;
+    }
+
+    .bottom-sheet {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-radius: 16px 16px 0 0;
+      padding: 20px 16px;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+      z-index: 600;
+      transform: translateY(100%);
+      transition: transform 0.25s ease;
+    }
+
+    .bottom-sheet.show {
+      transform: translateY(0);
+    }
+
+    .sheet-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .sheet-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid #f0f0f0;
+      text-decoration: none;
+      color: #222;
+      font-size: 14px;
+    }
+
+    .sheet-item:last-child {
+      border-bottom: none;
+    }
+
+    .sheet-item-time {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .sheet-close {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #f0f0f0;
+      font-size: 14px;
+      color: #555;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-title">Beta 视频库</div>
+    <div class="filter-row" id="levelBar"></div>
+    <div class="color-dropdown" id="colorBar"></div>
+  </div>
+
+  <div class="waterfall" id="waterfall"></div>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="bottom-sheet" id="bottomSheet">
+    <div class="sheet-title">选择解法视频</div>
+    <div id="sheetContent"></div>
+    <button class="sheet-close" id="sheetClose">取消</button>
+  </div>
+
+  <script>
+    const LEVELS = ['L1-L2', 'L3-L4', 'L5-L6', 'L7-L8', 'L9-L10', 'L11-L12', 'L13-L20'];
+
+    const HOLD_COLORS = {
+      green:  { label: '绿', hex: '#43A047' },
+      yellow: { label: '黄', hex: '#F9A825' },
+      orange: { label: '橙', hex: '#FF6D00' },
+      red:    { label: '红', hex: '#E53935' },
+      blue:   { label: '蓝', hex: '#1E88E5' },
+      purple: { label: '紫', hex: '#8E24AA' },
+      black:  { label: '黑', hex: '#212121' },
+      pink:   { label: '粉', hex: '#E91E8C' },
+    };
+
+    let allData = [];
+    let activeLevel = null;
+    let activeColor = null;
+
+    function trackEvent(action, label) {
+      if (window._hmt) {
+        _hmt.push(['_trackEvent', 'beta_library', action, label]);
+      }
+    }
+
+    trackEvent('page_view', document.referrer || 'direct');
+
+    // 等级筛选栏
+    function renderLevelBar() {
+      const bar = document.getElementById('levelBar');
+      bar.innerHTML = LEVELS.map(level => {
+        return `<button class="filter-btn" data-level="${level}">${level}</button>`;
+      }).join('');
+
+      bar.addEventListener('click', function(e) {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        const level = btn.dataset.level;
+
+        if (activeLevel === level) {
+          activeLevel = null;
+          activeColor = null;
+        } else {
+          activeLevel = level;
+          activeColor = null;
+        }
+
+        updateFilterUI();
+        renderColorBar();
+        renderCards();
+        trackEvent('filter_level', activeLevel || 'all');
+      });
+    }
+
+    // 颜色下拉栏
+    function renderColorBar() {
+      const bar = document.getElementById('colorBar');
+
+      if (!activeLevel) {
+        bar.classList.remove('show');
+        bar.innerHTML = '';
+        return;
+      }
+
+      const colorsInLevel = [...new Set(
+        allData.filter(item => item.level === activeLevel).map(item => item.holdColor)
+      )];
+
+      if (colorsInLevel.length === 0) {
+        bar.classList.remove('show');
+        return;
+      }
+
+      bar.innerHTML = `<button class="color-btn active" data-color="all">全部</button>` +
+        colorsInLevel.map(color => {
+          const info = HOLD_COLORS[color] || { label: color, hex: '#999' };
+          return `<button class="color-btn" data-color="${color}">
+            <span class="color-dot" style="background:${info.hex}"></span>
+            ${info.label}
+          </button>`;
+        }).join('');
+
+      bar.classList.add('show');
+
+      bar.addEventListener('click', function(e) {
+        const btn = e.target.closest('.color-btn');
+        if (!btn) return;
+        const color = btn.dataset.color;
+
+        activeColor = color === 'all' ? null : color;
+        updateColorUI();
+        renderCards();
+        trackEvent('filter_color', activeColor || 'all');
+      });
+    }
+
+    function updateFilterUI() {
+      document.querySelectorAll('#levelBar .filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.level === activeLevel);
+      });
+    }
+
+    function updateColorUI() {
+      document.querySelectorAll('#colorBar .color-btn').forEach(btn => {
+        const isAll = btn.dataset.color === 'all';
+        btn.classList.toggle('active', isAll ? !activeColor : btn.dataset.color === activeColor);
+      });
+    }
+
+    // 卡片渲染
+    function renderCards() {
+      const container = document.getElementById('waterfall');
+      let filtered = allData;
+
+      if (activeLevel) {
+        filtered = filtered.filter(item => item.level === activeLevel);
+      }
+      if (activeColor) {
+        filtered = filtered.filter(item => item.holdColor === activeColor);
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-state">暂无线路</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const colorInfo = HOLD_COLORS[item.holdColor] || { label: item.holdColor, hex: '#999' };
+        const timeText = item.videos.map(v => v.timestamp).join(' / ');
+        return `<div class="card" data-id="${item.id}">
+          <img src="${item.image}" alt="${item.level}" loading="lazy">
+          <div class="card-info">
+            <div class="card-tags">
+              <span class="card-level">${item.level}</span>
+              <span class="card-color">
+                <span class="card-color-dot" style="background:${colorInfo.hex}"></span>
+                ${colorInfo.label}
+              </span>
+            </div>
+            <div class="card-time">${timeText}</div>
+          </div>
+        </div>`;
+      }).join('');
+
+      container.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', function() {
+          const id = parseInt(this.dataset.id);
+          const item = allData.find(d => d.id === id);
+          if (!item) return;
+
+          trackEvent('card_click', item.level + '_' + item.holdColor + '_' + item.id);
+
+          if (item.videos.length === 1) {
+            window.open(item.videos[0].url, '_blank');
+          } else {
+            openSheet(item);
+          }
+        });
+      });
+    }
+
+    // 底部弹窗
+    function openSheet(item) {
+      const content = document.getElementById('sheetContent');
+      content.innerHTML = item.videos.map((v, i) => {
+        return `<a class="sheet-item" href="${v.url}" target="_blank" data-level="${item.level}" data-index="${i}">
+          <span>${v.title}</span>
+          <span class="sheet-item-time">${v.timestamp}</span>
+        </a>`;
+      }).join('');
+
+      content.querySelectorAll('.sheet-item').forEach(link => {
+        link.addEventListener('click', function() {
+          trackEvent('video_select', this.dataset.level + '_video' + this.dataset.index);
+          closeSheet();
+        });
+      });
+
+      document.getElementById('overlay').classList.add('show');
+      document.getElementById('bottomSheet').classList.add('show');
+    }
+
+    function closeSheet() {
+      document.getElementById('overlay').classList.remove('show');
+      document.getElementById('bottomSheet').classList.remove('show');
+    }
+
+    document.getElementById('overlay').addEventListener('click', closeSheet);
+    document.getElementById('sheetClose').addEventListener('click', closeSheet);
+
+    // 加载数据
+    fetch('data.json')
+      .then(res => res.json())
+      .then(data => {
+        allData = data;
+        renderLevelBar();
+        renderCards();
+      });
+  </script>
+
+</body>
+</html>
