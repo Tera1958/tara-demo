@@ -1,6 +1,6 @@
 [
   {
-    "image": "images/green1.png",
+    "image": "images/green1.jpg",
     "level": "L7-L8",
     "holdColor": "green",
     "videos": [
@@ -18,7 +18,7 @@
     "id": 1
   },
   {
-    "image": "images/yellow1.png",
+    "image": "images/yellow1.jpg",
     "level": "L7-L8",
     "holdColor": "yellow",
     "videos": [
@@ -36,7 +36,7 @@
     "id": 2
   },
   {
-    "image": "images/yellow2.png",
+    "image": "images/yellow2.jpg",
     "level": "L7-L8",
     "holdColor": "yellow",
     "videos": [
@@ -54,7 +54,7 @@
     "id": 3
   },
   {
-    "image": "images/yellow3.png",
+    "image": "images/yellow3.jpg",
     "level": "L7-L8",
     "holdColor": "yellow",
     "videos": [
@@ -72,7 +72,7 @@
     "id": 4
   },
   {
-    "image": "images/yellow4.png",
+    "image": "images/yellow4.jpg",
     "level": "L7-L8",
     "holdColor": "yellow",
     "videos": [
@@ -90,7 +90,7 @@
     "id": 5
   },
   {
-    "image": "images/yellow5.png",
+    "image": "images/yellow5.jpg",
     "level": "L7-L8",
     "holdColor": "yellow",
     "videos": [
@@ -103,7 +103,7 @@
     "id": 6
   },
   {
-    "image": "images/black2.png",
+    "image": "images/black2.jpg",
     "level": "L7-L8",
     "holdColor": "black",
     "videos": [
@@ -121,7 +121,7 @@
     "id": 7
   },
   {
-    "image": "images/black1.png",
+    "image": "images/black1.jpg",
     "level": "L7-L8",
     "holdColor": "black",
     "videos": [
@@ -139,7 +139,7 @@
     "id": 8
   },
   {
-    "image": "images/black3.png",
+    "image": "images/black3.jpg",
     "level": "L7-L8",
     "holdColor": "black",
     "videos": [
@@ -152,7 +152,7 @@
     "id": 9
   },
   {
-    "image": "images/black4.png",
+    "image": "images/black4.jpg",
     "level": "L7-L8",
     "holdColor": "black",
     "videos": [
@@ -165,7 +165,7 @@
     "id": 10
   },
   {
-    "image": "images/blue1.png",
+    "image": "images/blue1.jpg",
     "level": "L7-L8",
     "holdColor": "blue",
     "videos": [
@@ -183,7 +183,7 @@
     "id": 11
   },
   {
-    "image": "images/blue2.png",
+    "image": "images/blue2.jpg",
     "level": "L7-L8",
     "holdColor": "blue",
     "videos": [
@@ -201,7 +201,7 @@
     "id": 12
   },
   {
-    "image": "images/blue3.png",
+    "image": "images/blue3.jpg",
     "level": "L7-L8",
     "holdColor": "blue",
     "videos": [
@@ -214,7 +214,7 @@
     "id": 13
   },
   {
-    "image": "images/blue4.png",
+    "image": "images/blue4.jpg",
     "level": "L7-L8",
     "holdColor": "blue",
     "videos": [
@@ -227,7 +227,7 @@
     "id": 14
   },
   {
-    "image": "images/purple1.png",
+    "image": "images/purple1.jpg",
     "level": "L7-L8",
     "holdColor": "purple",
     "videos": [
@@ -250,7 +250,7 @@
     "id": 15
   },
   {
-    "image": "images/purple2.png",
+    "image": "images/purple2.jpg",
     "level": "L7-L8",
     "holdColor": "purple",
     "videos": [
@@ -263,7 +263,7 @@
     "id": 16
   },
   {
-    "image": "images/purple3.png",
+    "image": "images/purple3.jpg",
     "level": "L7-L8",
     "holdColor": "purple",
     "videos": [
@@ -281,7 +281,7 @@
     "id": 17
   },
   {
-    "image": "images/orange1.png",
+    "image": "images/orange1.jpg",
     "level": "L7-L8",
     "holdColor": "orange",
     "videos": [
@@ -299,7 +299,7 @@
     "id": 18
   },
   {
-    "image": "images/red1.png",
+    "image": "images/red1.jpg",
     "level": "L7-L8",
     "holdColor": "red",
     "videos": [
@@ -317,7 +317,7 @@
     "id": 19
   },
   {
-    "image": "images/red2.png",
+    "image": "images/red2.jpg",
     "level": "L7-L8",
     "holdColor": "red",
     "videos": [

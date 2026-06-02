@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>技术架构 - 拍照识别线路</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    .title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 14px;
+      color: #94a3b8;
+      margin-bottom: 48px;
+    }
+    .flow {
+      max-width: 400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+    .node {
+      width: 100%;
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-align: center;
+      position: relative;
+    }
+    .node-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .node-desc {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+    .node-tag {
+      display: inline-block;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+    .node-client {
+      background: #1e3a5f;
+      border: 1px solid #2563eb;
+    }
+    .node-client .node-tag {
+      background: #2563eb;
+      color: #fff;
+    }
+    .node-api {
+      background: #1a3a2a;
+      border: 1px solid #16a34a;
+    }
+    .node-api .node-tag {
+      background: #16a34a;
+      color: #fff;
+    }
+    .node-ai {
+      background: #3b1f4a;
+      border: 1px solid #a855f7;
+    }
+    .node-ai .node-tag {
+      background: #a855f7;
+      color: #fff;
+    }
+    .node-data {
+      background: #3a2a1a;
+      border: 1px solid #f59e0b;
+    }
+    .node-data .node-tag {
+      background: #f59e0b;
+      color: #000;
+    }
+    .node-result {
+      background: #1a2a3a;
+      border: 1px solid #06b6d4;
+    }
+    .node-result .node-tag {
+      background: #06b6d4;
+      color: #000;
+    }
+    .arrow {
+      width: 2px;
+      height: 32px;
+      background: #475569;
+      position: relative;
+    }
+    .arrow::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid #475569;
+    }
+    .arrow-label {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px;
+      color: #64748b;
+      white-space: nowrap;
+    }
+    .legend {
+      max-width: 400px;
+      margin: 48px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="title">拍照识别线路 - 技术架构</h1>
+  <p class="subtitle">Beta 视频库 · 智能线路匹配流程</p>
+
+  <div class="flow">
+    <div class="node node-client">
+      <div class="node-title">1. 拍照</div>
+      <div class="node-desc">调用 capture API 唤起后置摄像头<br>获取岩壁照片</div>
+      <span class="node-tag">客户端</span>
+    </div>
+
+    <div class="arrow"><span class="arrow-label">base64 图片</span></div>
+
+    <div class="node node-api">
+      <div class="node-title">2. 动漫风格化处理</div>
+      <div class="node-desc">第三方图像风格转换 API<br>色块更清晰，便于取色识别</div>
+      <span class="node-tag">第三方 API</span>
+    </div>
+
+    <div class="arrow"><span class="arrow-label">处理后图片</span></div>
+
+    <div class="node node-client">
+      <div class="node-title">3. Canvas 取色</div>
+      <div class="node-desc">用户点击岩点 → 区域采样（5px）<br>RGB → HSL → 映射到岩点颜色分类</div>
+      <span class="node-tag">客户端</span>
+    </div>
+
+    <div class="arrow"><span class="arrow-label">holdColor</span></div>
+
+    <div class="node node-data">
+      <div class="node-title">4. 筛选候选线路</div>
+      <div class="node-desc">从 data.json 中过滤同色线路<br>缩小 AI 对比范围（如 yellow → 6条）</div>
+      <span class="node-tag">本地数据</span>
+    </div>
+
+    <div class="arrow"><span class="arrow-label">用户照片 + 候选图片</span></div>
+
+    <div class="node node-ai">
+      <div class="node-title">5. AI 图片相似度对比</div>
+      <div class="node-desc">将用户照片与候选线路图发送给 AI<br>返回最匹配的线路 ID</div>
+      <span class="node-tag">AI API</span>
+    </div>
+
+    <div class="arrow"><span class="arrow-label">匹配 route id</span></div>
+
+    <div class="node node-result">
+      <div class="node-title">6. 展示匹配结果</div>
+      <div class="node-desc">定位到具体线路卡片<br>弹出对应的 Beta 解法视频列表</div>
+      <span class="node-tag">结果展示</span>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot" style="background:#2563eb"></span>客户端逻辑</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#16a34a"></span>第三方 API</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#a855f7"></span>AI 能力</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>本地数据</div>
+    <div class="legend-item"><span class="legend-dot" style="background:#06b6d4"></span>最终输出</div>
+  </div>
+</body>
+</html>

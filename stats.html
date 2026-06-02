@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据统计</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+    h1 { font-size: 20px; margin-bottom: 20px; }
+    h2 { font-size: 15px; color: #555; margin: 20px 0 10px; }
+    .stat-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+    .stat-label { color: #333; }
+    .stat-count { font-weight: 600; }
+    .recent { font-size: 12px; color: #666; padding: 6px 0; border-bottom: 1px solid #f5f5f5; }
+    .loading { color: #999; }
+  </style>
+</head>
+<body>
+  <h1>Beta 视频库 · 数据统计</h1>
+  <div id="content"><p class="loading">加载中...</p></div>
+
+  <script>
+    fetch('/api/stats')
+      .then(r => r.json())
+      .then(stats => {
+        let html = `<h2>总事件数: ${stats.total}</h2>`;
+
+        html += '<h2>按事件类型</h2>';
+        for (const [action, count] of Object.entries(stats.byAction).sort((a, b) => b[1] - a[1])) {
+          html += `<div class="stat-row"><span class="stat-label">${action}</span><span class="stat-count">${count}</span></div>`;
+        }
+
+        html += '<h2>按标签明细</h2>';
+        for (const [label, count] of Object.entries(stats.byLabel).sort((a, b) => b[1] - a[1])) {
+          html += `<div class="stat-row"><span class="stat-label">${label}</span><span class="stat-count">${count}</span></div>`;
+        }
+
+        html += '<h2>最近 20 条</h2>';
+        for (const evt of stats.recent) {
+          const time = new Date(evt.time).toLocaleString('zh-CN');
+          html += `<div class="recent">${time} · ${evt.action} · ${evt.label}</div>`;
+        }
+
+        document.getElementById('content').innerHTML = html;
+      })
+      .catch(e => {
+        document.getElementById('content').innerHTML = '<p>加载失败: ' + e.message + '</p>';
+      });
+  </script>
+</body>
+</html>

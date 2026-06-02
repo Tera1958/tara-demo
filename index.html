@@ -10,7 +10,7 @@
     var _hmt = _hmt || [];
     (function() {
       var hm = document.createElement("script");
-      hm.src = "https://hm.baidu.com/hm.js?YOUR_BAIDU_ID";
+      hm.src = "https://hm.baidu.com/hm.js?4e1ac1b2544367fd0937070fb402a637";
       var s = document.getElementsByTagName("script")[0];
       s.parentNode.insertBefore(hm, s);
     })();
@@ -192,6 +192,177 @@
       column-span: all;
     }
 
+    .cta-panel {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .cta-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .cta-desc {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .cta-questions {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.8;
+      text-align: left;
+      max-width: 280px;
+      margin: 0 auto 20px;
+    }
+
+    .cta-poll p {
+      font-size: 13px;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    .poll-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .poll-btn {
+      padding: 8px 14px;
+      border: 1px solid #d0d0d0;
+      border-radius: 18px;
+      background: #fff;
+      font-size: 13px;
+      color: #555;
+      cursor: pointer;
+    }
+
+    .poll-btn.selected {
+      border-color: #222;
+      background: #222;
+      color: #fff;
+    }
+
+    .cta-panel img {
+      width: 200px;
+      border-radius: 8px;
+    }
+
+    /* 拍照找线 */
+    .camera-btn {
+      padding: 6px 14px;
+      border: 1px solid #222;
+      border-radius: 16px;
+      background: #222;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .camera-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 900;
+      flex-direction: column;
+    }
+
+    .camera-overlay.show {
+      display: flex;
+    }
+
+    .camera-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: rgba(0,0,0,0.8);
+    }
+
+    .camera-header span {
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .camera-close {
+      padding: 6px 14px;
+      border: 1px solid #555;
+      border-radius: 16px;
+      background: transparent;
+      color: #fff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .camera-canvas-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .camera-canvas-wrap canvas {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .camera-status {
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 13px;
+      color: #aaa;
+      background: rgba(0,0,0,0.8);
+    }
+
+    .camera-color-result {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      background: rgba(0,0,0,0.8);
+    }
+
+    .camera-color-result.show {
+      display: flex;
+    }
+
+    .camera-color-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+
+    .camera-color-label {
+      font-size: 14px;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .camera-confirm-btn {
+      padding: 6px 16px;
+      border: none;
+      border-radius: 16px;
+      background: #16a34a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-left: 12px;
+    }
+
     /* 底部弹窗 */
     .overlay {
       display: none;
@@ -203,6 +374,34 @@
 
     .overlay.show {
       display: block;
+    }
+
+    .toast {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.75);
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.6;
+      text-align: center;
+      z-index: 700;
+      max-width: 280px;
+    }
+
+    .toast-btn {
+      margin-top: 14px;
+      padding: 8px 24px;
+      border: none;
+      border-radius: 18px;
+      background: #fff;
+      color: #222;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
     }
 
     .bottom-sheet {
@@ -264,13 +463,54 @@
 </head>
 <body>
 
+  <div class="toast" id="toast" style="display:none">
+    解法右方的时间为视频时间戳<br>跳转后请手动拖动到对应时间
+    <br><button class="toast-btn" id="toastClose">知道了</button>
+  </div>
+
   <div class="header">
-    <div class="header-title">Beta 视频库</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+      <div class="header-title" style="margin-bottom:0">Beta 视频库</div>
+      <button class="camera-btn" id="cameraBtn">拍照找线</button>
+    </div>
     <div class="filter-row" id="levelBar"></div>
     <div class="color-dropdown" id="colorBar"></div>
   </div>
 
+  <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none">
+
+  <div class="camera-overlay" id="cameraOverlay">
+    <div class="camera-header">
+      <span>点击岩点取色</span>
+      <button class="camera-close" id="cameraClose">关闭</button>
+    </div>
+    <div class="camera-canvas-wrap">
+      <canvas id="cameraCanvas"></canvas>
+    </div>
+    <div class="camera-color-result" id="cameraColorResult">
+      <span class="camera-color-dot" id="cameraColorDot"></span>
+      <span class="camera-color-label" id="cameraColorLabel"></span>
+      <button class="camera-confirm-btn" id="cameraConfirm">确认匹配</button>
+    </div>
+    <div class="camera-status" id="cameraStatus">拍照后点击岩点即可识别颜色</div>
+  </div>
+
   <div class="waterfall" id="waterfall"></div>
+  <div class="empty-state" id="emptyState" style="display:none">暂无线路</div>
+  <div class="cta-panel" id="ctaPanel" style="display:none">
+    <h3 class="cta-title"></h3>
+    <p class="cta-desc"></p>
+    <p class="cta-questions">你也可以在群里告诉我们：<br>· 你最想看哪条线？<br>· 哪条线卡住了？<br>· 有没有想投稿的 beta？</p>
+    <div class="cta-poll" id="ctaPoll">
+      <p>你为什么想看这条解法？</p>
+      <div class="poll-buttons">
+        <button class="poll-btn" data-choice="stuck">我卡在这条</button>
+        <button class="poll-btn" data-choice="learn">想提前学习</button>
+        <button class="poll-btn" data-choice="browse">只是看看</button>
+      </div>
+    </div>
+    <img src="images/微信群.jpg" alt="微信群二维码">
+  </div>
 
   <div class="overlay" id="overlay"></div>
   <div class="bottom-sheet" id="bottomSheet">
@@ -281,6 +521,16 @@
 
   <script>
     const LEVELS = ['L1-L2', 'L3-L4', 'L5-L6', 'L7-L8', 'L9-L10', 'L11-L12', 'L13-L20'];
+
+    const V_GRADE_MAP = {
+      'L1-L2': 'V1',
+      'L3-L4': 'V2',
+      'L5-L6': 'V3',
+      'L7-L8': 'V4',
+      'L9-L10': 'V5',
+      'L11-L12': 'V6',
+      'L13-L20': 'V7+'
+    };
 
     const HOLD_COLORS = {
       green:  { label: '绿', hex: '#43A047' },
@@ -298,9 +548,11 @@
     let activeColor = null;
 
     function trackEvent(action, label) {
-      if (window._hmt) {
-        _hmt.push(['_trackEvent', 'beta_library', action, label]);
-      }
+      fetch('/api/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action, label })
+      }).catch(() => {});
     }
 
     trackEvent('page_view', document.referrer || 'direct');
@@ -327,7 +579,7 @@
 
         updateFilterUI();
         renderColorBar();
-        renderCards();
+        filterCards();
         trackEvent('filter_level', activeLevel || 'all');
       });
     }
@@ -369,7 +621,7 @@
 
         activeColor = color === 'all' ? null : color;
         updateColorUI();
-        renderCards();
+        filterCards();
         trackEvent('filter_color', activeColor || 'all');
       });
     }
@@ -387,27 +639,13 @@
       });
     }
 
-    // 卡片渲染
-    function renderCards() {
+    // 首次渲染所有卡片（只执行一次）
+    function renderAllCards() {
       const container = document.getElementById('waterfall');
-      let filtered = allData;
-
-      if (activeLevel) {
-        filtered = filtered.filter(item => item.level === activeLevel);
-      }
-      if (activeColor) {
-        filtered = filtered.filter(item => item.holdColor === activeColor);
-      }
-
-      if (filtered.length === 0) {
-        container.innerHTML = '<div class="empty-state">暂无线路</div>';
-        return;
-      }
-
-      container.innerHTML = filtered.map(item => {
+      container.innerHTML = allData.map(item => {
         const colorInfo = HOLD_COLORS[item.holdColor] || { label: item.holdColor, hex: '#999' };
         const timeText = item.videos.map(v => v.timestamp).join(' / ');
-        return `<div class="card" data-id="${item.id}">
+        return `<div class="card" data-id="${item.id}" data-level="${item.level}" data-hold-color="${item.holdColor}">
           <img src="${item.image}" alt="${item.level}" loading="lazy">
           <div class="card-info">
             <div class="card-tags">
@@ -439,6 +677,40 @@
       });
     }
 
+    // 筛选：用 CSS 显示/隐藏卡片
+    function filterCards() {
+      const cards = document.querySelectorAll('.card');
+      const cta = document.getElementById('ctaPanel');
+      const empty = document.getElementById('emptyState');
+      const waterfall = document.getElementById('waterfall');
+      let visibleCount = 0;
+
+      // 非 L7-L8 等级显示 CTA
+      if (activeLevel && activeLevel !== 'L7-L8') {
+        const vGrade = V_GRADE_MAP[activeLevel] || activeLevel;
+        cta.querySelector('.cta-title').textContent = vGrade + ' 解法整理中';
+        cta.querySelector('.cta-desc').textContent = '我们正在收集本馆 ' + vGrade + ' 线路 beta。\n扫码进群后，会第一时间同步更新。';
+        waterfall.style.display = 'none';
+        empty.style.display = 'none';
+        cta.style.display = '';
+        trackEvent('cta_view', activeLevel);
+        return;
+      }
+
+      waterfall.style.display = '';
+      cta.style.display = 'none';
+
+      cards.forEach(card => {
+        const matchLevel = !activeLevel || card.dataset.level === activeLevel;
+        const matchColor = !activeColor || card.dataset.holdColor === activeColor;
+        const show = matchLevel && matchColor;
+        card.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+
+      empty.style.display = visibleCount === 0 ? '' : 'none';
+    }
+
     // 底部弹窗
     function openSheet(item) {
       const content = document.getElementById('sheetContent');
@@ -468,14 +740,261 @@
     document.getElementById('overlay').addEventListener('click', closeSheet);
     document.getElementById('sheetClose').addEventListener('click', closeSheet);
 
+    // 首次访问弹窗提示
+    if (!localStorage.getItem('toast_seen')) {
+      document.getElementById('toast').style.display = '';
+    }
+    document.getElementById('toastClose').addEventListener('click', function() {
+      document.getElementById('toast').style.display = 'none';
+      localStorage.setItem('toast_seen', '1');
+    });
+
+    // 投票按钮
+    document.getElementById('ctaPoll').addEventListener('click', function(e) {
+      const btn = e.target.closest('.poll-btn');
+      if (!btn) return;
+      this.querySelectorAll('.poll-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      trackEvent('poll_vote', activeLevel + '_' + btn.dataset.choice);
+    });
+
     // 加载数据
     fetch('data.json')
       .then(res => res.json())
       .then(data => {
         allData = data;
         renderLevelBar();
-        renderCards();
+        renderAllCards();
       });
+
+    // ====== 拍照找线功能 ======
+    const cameraBtn = document.getElementById('cameraBtn');
+    const cameraInput = document.getElementById('cameraInput');
+    const cameraOverlay = document.getElementById('cameraOverlay');
+    const cameraCanvas = document.getElementById('cameraCanvas');
+    const cameraCtx = cameraCanvas.getContext('2d', { willReadFrequently: true });
+    const cameraClose = document.getElementById('cameraClose');
+    const cameraStatus = document.getElementById('cameraStatus');
+    const cameraColorResult = document.getElementById('cameraColorResult');
+    const cameraColorDot = document.getElementById('cameraColorDot');
+    const cameraColorLabel = document.getElementById('cameraColorLabel');
+    const cameraConfirm = document.getElementById('cameraConfirm');
+
+    let cameraImageData = null;
+    let detectedColor = null;
+
+    cameraBtn.addEventListener('click', () => cameraInput.click());
+
+    cameraInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      cameraStatus.textContent = '处理中...';
+      cameraOverlay.classList.add('show');
+      cameraColorResult.classList.remove('show');
+      detectedColor = null;
+
+      const base64 = await fileToBase64(file);
+      const processed = await processAnimeStyle(base64);
+      loadImageToCanvas(processed);
+      cameraInput.value = '';
+    });
+
+    cameraClose.addEventListener('click', () => {
+      cameraOverlay.classList.remove('show');
+    });
+
+    let originalImageData = null;
+
+    cameraCanvas.addEventListener('click', (e) => {
+      if (!cameraImageData) return;
+      const rect = cameraCanvas.getBoundingClientRect();
+      const scaleX = cameraCanvas.width / rect.width;
+      const scaleY = cameraCanvas.height / rect.height;
+      const x = Math.floor((e.clientX - rect.left) * scaleX);
+      const y = Math.floor((e.clientY - rect.top) * scaleY);
+
+      const sampled = cameraSampleArea(x, y, 5);
+      const hsl = rgbToHsl(sampled.r, sampled.g, sampled.b);
+      detectedColor = matchHoldColor(hsl);
+
+      if (detectedColor) {
+        const info = HOLD_COLORS[detectedColor];
+        cameraColorDot.style.background = info.hex;
+        cameraColorLabel.textContent = '识别为：' + info.label + '色';
+        cameraColorResult.classList.add('show');
+        cameraStatus.textContent = '确认颜色后将匹配线路';
+        highlightColorOnCanvas(detectedColor);
+      } else {
+        cameraStatus.textContent = '未识别到有效颜色，请点击岩点区域';
+        cameraColorResult.classList.remove('show');
+        restoreCanvas();
+      }
+    });
+
+    cameraConfirm.addEventListener('click', async () => {
+      if (!detectedColor) return;
+      cameraStatus.textContent = 'AI 匹配中...';
+
+      const candidates = allData.filter(item => item.holdColor === detectedColor);
+      if (candidates.length === 0) {
+        cameraStatus.textContent = '该颜色暂无线路数据';
+        return;
+      }
+
+      const base64 = cameraCanvas.toDataURL('image/jpeg', 0.8);
+      const matchedId = await findMatchingRoute(base64, candidates);
+      const matchedItem = allData.find(d => d.id === matchedId);
+
+      cameraOverlay.classList.remove('show');
+
+      if (matchedItem) {
+        activeLevel = matchedItem.level;
+        activeColor = matchedItem.holdColor;
+        updateFilterUI();
+        renderColorBar();
+        filterCards();
+
+        setTimeout(() => {
+          if (matchedItem.videos.length === 1) {
+            window.open(matchedItem.videos[0].url, '_blank');
+          } else {
+            openSheet(matchedItem);
+          }
+        }, 300);
+
+        trackEvent('camera_match', detectedColor + '_' + matchedId);
+      }
+    });
+
+    function fileToBase64(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function loadImageToCanvas(base64) {
+      const img = new Image();
+      img.onload = () => {
+        cameraCanvas.width = img.width;
+        cameraCanvas.height = img.height;
+        cameraCtx.drawImage(img, 0, 0);
+        cameraImageData = cameraCtx.getImageData(0, 0, img.width, img.height);
+        originalImageData = new ImageData(
+          new Uint8ClampedArray(cameraImageData.data),
+          cameraImageData.width,
+          cameraImageData.height
+        );
+        cameraStatus.textContent = '点击照片上的岩点进行取色';
+      };
+      img.src = base64;
+    }
+
+    function highlightColorOnCanvas(targetColor) {
+      if (!originalImageData) return;
+      const src = originalImageData.data;
+      const out = new Uint8ClampedArray(src.length);
+      const w = originalImageData.width;
+      const h = originalImageData.height;
+
+      for (let i = 0; i < src.length; i += 4) {
+        const r = src[i], g = src[i+1], b = src[i+2], a = src[i+3];
+        const hsl = rgbToHsl(r, g, b);
+        const pixelColor = matchHoldColor(hsl);
+
+        if (pixelColor === targetColor) {
+          out[i] = r; out[i+1] = g; out[i+2] = b; out[i+3] = a;
+        } else {
+          const gray = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
+          out[i] = gray; out[i+1] = gray; out[i+2] = gray; out[i+3] = a;
+        }
+      }
+
+      const highlighted = new ImageData(out, w, h);
+      cameraCtx.putImageData(highlighted, 0, 0);
+    }
+
+    function restoreCanvas() {
+      if (!originalImageData) return;
+      cameraCtx.putImageData(originalImageData, 0, 0);
+    }
+
+    function cameraSampleArea(cx, cy, radius) {
+      const data = cameraImageData.data;
+      const w = cameraCanvas.width;
+      const h = cameraCanvas.height;
+      let r = 0, g = 0, b = 0, count = 0;
+      for (let dy = -radius; dy <= radius; dy++) {
+        for (let dx = -radius; dx <= radius; dx++) {
+          const px = cx + dx, py = cy + dy;
+          if (px < 0 || py < 0 || px >= w || py >= h) continue;
+          const i = (py * w + px) * 4;
+          r += data[i]; g += data[i+1]; b += data[i+2];
+          count++;
+        }
+      }
+      return { r: Math.round(r/count), g: Math.round(g/count), b: Math.round(b/count) };
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      const l = (max + min) / 2;
+      let h = 0, s = 0;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+          case g: h = ((b - r) / d + 2) / 6; break;
+          case b: h = ((r - g) / d + 4) / 6; break;
+        }
+      }
+      return { h: h * 360, s: s * 100, l: l * 100 };
+    }
+
+    function matchHoldColor(hsl) {
+      const { h, s, l } = hsl;
+      if (s < 15 && l < 35) return 'black';
+      if (s < 12) return null;
+      if (h <= 15 || h > 345) return 'red';
+      if (h > 15 && h <= 40) return 'orange';
+      if (h > 40 && h <= 65) return 'yellow';
+      if (h > 65 && h <= 170) return 'green';
+      if (h > 170 && h <= 260) return 'blue';
+      if (h > 260 && h <= 310) return 'purple';
+      if (h > 310 && h <= 345) return 'pink';
+      return null;
+    }
+
+    async function processAnimeStyle(base64Image) {
+      try {
+        cameraStatus.textContent = '动漫风格化处理中，请稍候...';
+        const pure = base64Image.replace(/^data:image\/[^;]+;base64,/, '');
+        const resp = await fetch('/api/anime-style', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image_base64: pure }),
+        });
+        const data = await resp.json();
+        if (data.error) throw new Error(data.error);
+        if (data.image_url) return data.image_url;
+        if (data.binary_data_base64) return 'data:image/png;base64,' + data.binary_data_base64;
+        return base64Image;
+      } catch (e) {
+        cameraStatus.textContent = '风格化失败，使用原图取色: ' + e.message;
+        return base64Image;
+      }
+    }
+
+    // TODO: 接入 AI 图片对比 API
+    async function findMatchingRoute(base64Image, candidateRoutes) {
+      // 入参: 用户照片 base64, 候选线路数组 [{id, image, ...}]
+      // 返回: 最匹配的线路 id
+      return candidateRoutes[0]?.id;
+    }
   </script>
 
 </body>
