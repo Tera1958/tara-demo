@@ -1,9 +1,9 @@
 const ARK_API_URL = 'https://ark.cn-beijing.volces.com/api/v3/images/generations';
-const ARK_API_KEY = 'ark-a96e2e62-25aa-4f6f-9f97-db20554f5745-1e4af';
 const PROMPT = '将攀岩墙图片转换为日式动漫风（日系卡通 / 平涂插画风格），clean anime style，保持画面原有构图和所有物体位置完全不变，清晰轮廓线条与平涂上色质感';
 
 export async function onRequestPost(context) {
-  const { request } = context;
+  const { request, env } = context;
+  const ARK_API_KEY = env.ARK_API_KEY;
 
   try {
     const body = await request.json();
