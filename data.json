@@ -15,7 +15,9 @@
         "timestamp": "4:45"
       }
     ],
-    "id": 1
+    "id": 1,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/yellow1.jpg",
@@ -33,7 +35,9 @@
         "timestamp": "4:28"
       }
     ],
-    "id": 2
+    "id": 2,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/yellow2.jpg",
@@ -51,7 +55,9 @@
         "timestamp": "4:08"
       }
     ],
-    "id": 3
+    "id": 3,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/yellow3.jpg",
@@ -69,7 +75,9 @@
         "timestamp": "0:28"
       }
     ],
-    "id": 4
+    "id": 4,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/yellow4.jpg",
@@ -87,7 +95,9 @@
         "timestamp": "1:29"
       }
     ],
-    "id": 5
+    "id": 5,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/yellow5.jpg",
@@ -100,7 +110,9 @@
         "timestamp": "2:31"
       }
     ],
-    "id": 6
+    "id": 6,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/black2.jpg",
@@ -118,7 +130,9 @@
         "timestamp": "0:48"
       }
     ],
-    "id": 7
+    "id": 7,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/black1.jpg",
@@ -136,7 +150,9 @@
         "timestamp": "2:04"
       }
     ],
-    "id": 8
+    "id": 8,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/black3.jpg",
@@ -149,7 +165,9 @@
         "timestamp": "0:51"
       }
     ],
-    "id": 9
+    "id": 9,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/black4.jpg",
@@ -162,7 +180,9 @@
         "timestamp": "2:54"
       }
     ],
-    "id": 10
+    "id": 10,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/blue1.jpg",
@@ -180,7 +200,9 @@
         "timestamp": "0:13"
       }
     ],
-    "id": 11
+    "id": 11,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/blue2.jpg",
@@ -198,7 +220,9 @@
         "timestamp": "2:23"
       }
     ],
-    "id": 12
+    "id": 12,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/blue3.jpg",
@@ -211,7 +235,9 @@
         "timestamp": "0:27"
       }
     ],
-    "id": 13
+    "id": 13,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/blue4.jpg",
@@ -224,7 +250,9 @@
         "timestamp": "1:21"
       }
     ],
-    "id": 14
+    "id": 14,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/purple1.jpg",
@@ -247,7 +275,9 @@
         "timestamp": "3:15"
       }
     ],
-    "id": 15
+    "id": 15,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/purple2.jpg",
@@ -260,7 +290,9 @@
         "timestamp": "4:21"
       }
     ],
-    "id": 16
+    "id": 16,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/purple3.jpg",
@@ -278,7 +310,9 @@
         "timestamp": "2:45"
       }
     ],
-    "id": 17
+    "id": 17,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/orange1.jpg",
@@ -296,7 +330,9 @@
         "timestamp": "3:14"
       }
     ],
-    "id": 18
+    "id": 18,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/red1.jpg",
@@ -314,7 +350,9 @@
         "timestamp": "3:36"
       }
     ],
-    "id": 19
+    "id": 19,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/red2.jpg",
@@ -332,7 +370,9 @@
         "timestamp": "1:48"
       }
     ],
-    "id": 20
+    "id": 20,
+    "visible": false,
+    "batch": "五月嘉乐道"
   },
   {
     "image": "images/red3.jpg",
@@ -345,6 +385,608 @@
         "timestamp": ""
       }
     ],
-    "id": 21
+    "id": 21,
+    "visible": false,
+    "batch": "五月嘉乐道"
+  },
+  {
+    "id": 22,
+    "image": "images/placeholder.svg",
+    "level": "绿条(7-8)",
+    "holdColor": "unknown",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/4WBta9c7tmi",
+        "timestamp": "0:16"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 23,
+    "image": "images/placeholder.svg",
+    "level": "绿条(7-8)",
+    "holdColor": "unknown",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/4WBta9c8tmi",
+        "timestamp": "0:40"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 24,
+    "image": "images/六月嘉乐道/绿条red5*.png",
+    "level": "绿条(7-8)",
+    "holdColor": "red",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/4WBta9c9tmi",
+        "timestamp": "1:02"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 25,
+    "image": "images/六月嘉乐道/绿条red6*.png",
+    "level": "绿条(7-8)",
+    "holdColor": "red",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/4WBta9c10tmi",
+        "timestamp": "1:51"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 26,
+    "image": "images/六月嘉乐道/绿条red4*.png",
+    "level": "绿条(7-8)",
+    "holdColor": "red",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/4WBta9c11tmi",
+        "timestamp": "2:14"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 27,
+    "image": "images/六月嘉乐道/绿条yellow2*.png",
+    "level": "绿条(7-8)",
+    "holdColor": "yellow",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/4WBta9c12tmi",
+        "timestamp": "2:47"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 28,
+    "image": "images/六月嘉乐道/绿条green3*.png",
+    "level": "绿条(7-8)",
+    "holdColor": "green",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/4WBta9c13tmi",
+        "timestamp": "3:06"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 29,
+    "image": "images/六月嘉乐道/绿条green2*.png",
+    "level": "绿条(7-8)",
+    "holdColor": "green",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/4WBta9c14tmi",
+        "timestamp": "3:30"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 30,
+    "image": "images/六月嘉乐道/绿条green1*.png",
+    "level": "绿条(7-8)",
+    "holdColor": "green",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/4WBta9c15tmi",
+        "timestamp": "4:31"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 31,
+    "image": "images/placeholder.svg",
+    "level": "绿条(7-8)",
+    "holdColor": "unknown",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/4WBta9c16tmi",
+        "timestamp": "4:54"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 32,
+    "image": "images/placeholder.svg",
+    "level": "绿条(7-8)",
+    "holdColor": "unknown",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/4WBta9c17tmi",
+        "timestamp": "5:22"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 33,
+    "image": "images/六月嘉乐道/绿条purple3*.png",
+    "level": "绿条(7-8)",
+    "holdColor": "purple",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/4WBta9c18tmi",
+        "timestamp": "5:42"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 34,
+    "image": "images/placeholder.svg",
+    "level": "绿条(7-8)",
+    "holdColor": "unknown",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/4WBta9c19tmi",
+        "timestamp": "6:02"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 35,
+    "image": "images/六月嘉乐道/绿条blue6*.png",
+    "level": "绿条(7-8)",
+    "holdColor": "blue",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/4WBta9c20tmi",
+        "timestamp": "6:27"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 36,
+    "image": "images/六月嘉乐道/绿条blue5*.png",
+    "level": "绿条(7-8)",
+    "holdColor": "blue",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/4WBta9c21tmi",
+        "timestamp": "6:51"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 37,
+    "image": "images/placeholder.svg",
+    "level": "绿条(7-8)",
+    "holdColor": "unknown",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/4WBta9c22tmi",
+        "timestamp": "7:07"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 38,
+    "image": "images/六月嘉乐道/绿条blue3*.png",
+    "level": "绿条(7-8)",
+    "holdColor": "blue",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/4WBta9c23tmi",
+        "timestamp": "7:41"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 39,
+    "image": "images/六月嘉乐道/蓝条black3*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "black",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/AvvfGBL4BkW",
+        "timestamp": "0:08"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 40,
+    "image": "images/六月嘉乐道/蓝条black4*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "black",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/AvvfGBL5BkW",
+        "timestamp": "0:41"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 41,
+    "image": "images/六月嘉乐道/蓝条black2*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "black",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/AvvfGBL6BkW",
+        "timestamp": "1:10"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 42,
+    "image": "images/placeholder.svg",
+    "level": "蓝条(8-9)",
+    "holdColor": "unknown",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/AvvfGBL7BkW",
+        "timestamp": "1:32"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 43,
+    "image": "images/六月嘉乐道/蓝条yellow3*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "yellow",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/AvvfGBL8BkW",
+        "timestamp": "2:08"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 44,
+    "image": "images/六月嘉乐道/蓝条yellow2*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "yellow",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/AvvfGBL9BkW",
+        "timestamp": "2:47"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 45,
+    "image": "images/六月嘉乐道/蓝条yellow1*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "yellow",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/AvvfGBL10BkW",
+        "timestamp": "3:15"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 46,
+    "image": "images/六月嘉乐道/蓝条yellow4*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "yellow",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/AvvfGBL11BkW",
+        "timestamp": "3:54"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 47,
+    "image": "images/六月嘉乐道/蓝条blue2*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "blue",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/AvvfGBL12BkW",
+        "timestamp": "4:35"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 48,
+    "image": "images/六月嘉乐道/蓝条blue1*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "blue",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/AvvfGBL13BkW",
+        "timestamp": "4:56"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 49,
+    "image": "images/placeholder.svg",
+    "level": "蓝条(8-9)",
+    "holdColor": "unknown",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/AvvfGBL14BkW",
+        "timestamp": "5:32"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 50,
+    "image": "images/六月嘉乐道/蓝条purple1*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "purple",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/AvvfGBL15BkW",
+        "timestamp": "6:13"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 51,
+    "image": "images/placeholder.svg",
+    "level": "蓝条(8-9)",
+    "holdColor": "unknown",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/31lJAI57YPS",
+        "timestamp": "0:15"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 52,
+    "image": "images/六月嘉乐道/蓝条green2*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "green",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/31lJAI58YPS",
+        "timestamp": "0:48"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 53,
+    "image": "images/六月嘉乐道/蓝条orange1*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "orange",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/31lJAI59YPS",
+        "timestamp": "1:19"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 54,
+    "image": "images/六月嘉乐道/蓝条blue3*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "blue",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/31lJAI60YPS",
+        "timestamp": "2:24"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 55,
+    "image": "images/placeholder.svg",
+    "level": "蓝条(8-9)",
+    "holdColor": "unknown",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/31lJAI61YPS",
+        "timestamp": "3:15"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 56,
+    "image": "images/六月嘉乐道/蓝条yellow6*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "yellow",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/31lJAI62YPS",
+        "timestamp": "3:58"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 57,
+    "image": "images/六月嘉乐道/蓝条yellow5*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "yellow",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/31lJAI63YPS",
+        "timestamp": "4:45"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 58,
+    "image": "images/六月嘉乐道/蓝条black6*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "black",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/31lJAI64YPS",
+        "timestamp": "5:22"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 59,
+    "image": "images/六月嘉乐道/蓝条black5*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "black",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/31lJAI65YPS",
+        "timestamp": "5:53"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 60,
+    "image": "images/六月嘉乐道/蓝条purple2*.png",
+    "level": "蓝条(8-9)",
+    "holdColor": "purple",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/31lJAI66YPS",
+        "timestamp": "6:50"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
+  },
+  {
+    "id": 61,
+    "image": "images/placeholder.svg",
+    "level": "蓝条(8-9)",
+    "holdColor": "unknown",
+    "videos": [
+      {
+        "title": "解法1",
+        "url": "http://xhslink.com/o/31lJAI67YPS",
+        "timestamp": "7:29"
+      }
+    ],
+    "visible": true,
+    "batch": "六月嘉乐道"
   }
 ]

@@ -520,16 +520,13 @@
   </div>
 
   <script>
-    const LEVELS = ['L1-L2', 'L3-L4', 'L5-L6', 'L7-L8', 'L9-L10', 'L11-L12', 'L13-L20'];
+    const LEVELS = ['绿条(7-8)', '蓝条(8-9)', '紫条(10-11)', '黑条(12-13)'];
 
     const V_GRADE_MAP = {
-      'L1-L2': 'V1',
-      'L3-L4': 'V2',
-      'L5-L6': 'V3',
-      'L7-L8': 'V4',
-      'L9-L10': 'V5',
-      'L11-L12': 'V6',
-      'L13-L20': 'V7+'
+      '绿条(7-8)': '绿条 7-8',
+      '蓝条(8-9)': '蓝条 8-9',
+      '紫条(10-11)': '紫条 10-11',
+      '黑条(12-13)': '黑条 12-13'
     };
 
     const HOLD_COLORS = {
@@ -541,6 +538,7 @@
       purple: { label: '紫', hex: '#8E24AA' },
       black:  { label: '黑', hex: '#212121' },
       pink:   { label: '粉', hex: '#E91E8C' },
+      unknown: { label: '未知', hex: '#999999' },
     };
 
     let allData = [];
@@ -685,8 +683,9 @@
       const waterfall = document.getElementById('waterfall');
       let visibleCount = 0;
 
-      // 非 L7-L8 等级显示 CTA
-      if (activeLevel && activeLevel !== 'L7-L8') {
+      // 没有数据的等级显示 CTA
+      const hasData = allData.some(item => item.level === activeLevel);
+      if (activeLevel && !hasData) {
         const vGrade = V_GRADE_MAP[activeLevel] || activeLevel;
         cta.querySelector('.cta-title').textContent = vGrade + ' 解法整理中';
         cta.querySelector('.cta-desc').textContent = '我们正在收集本馆 ' + vGrade + ' 线路 beta。\n扫码进群后，会第一时间同步更新。';
@@ -758,11 +757,11 @@
       trackEvent('poll_vote', activeLevel + '_' + btn.dataset.choice);
     });
 
-    // 加载数据
+    // 加载数据（只显示 visible 的线路）
     fetch('data.json')
       .then(res => res.json())
       .then(data => {
-        allData = data;
+        allData = data.filter(d => d.visible !== false);
         renderLevelBar();
         renderAllCards();
       });
